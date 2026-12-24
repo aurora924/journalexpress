@@ -179,6 +179,12 @@
   .disc-item .nm{flex:1;overflow-wrap:anywhere}
   .disc-item.checked{color:var(--ink);font-weight:600}
   .disc-item .n{font-size:12px;color:var(--ink3);font-variant-numeric:tabular-nums;font-weight:400}
+  /* 当前其他筛选下为 0 的学科：灰色排在有数量的学科之后，仍可勾选 */
+  .disc-item.zero{color:var(--ink3)}
+  .disc-item.zero input{opacity:.45}
+  .disc-item.zero:hover{color:var(--ink2)}
+  .disc-item.zero.checked{color:var(--ink2)}
+  .disc-item.zero.checked input{opacity:1}
 
   /* ---------- 列表 ---------- */
   .list{background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
@@ -450,10 +456,38 @@ var discList = document.getElementById("discList");
 var discHead = document.getElementById("discHead");
 var discBody = document.getElementById("discBody");
 var discHint = document.getElementById("discHint");
-discList.innerHTML = discs.map(function (d) {
-  return '<label class="disc-item"><input type="checkbox" value="' + esc(d) + '">' +
-    '<span class="nm">' + esc(d) + '</span><span class="n">' + discCounts[d] + "</span></label>";
-}).join("");
+// 联动计数：每个学科的数量按当前其他筛选（语种、出版商、级别、搜索）计算，
+// 不含学科自身的选择，与列表结果一致；为 0 的学科灰色排在有数量的之后，
+// 两组内部均保持原目录顺序。
+function renderDiscFacets() {
+  var counts = {};
+  discs.forEach(function (d) { counts[d] = 0; });
+  DATA.forEach(function (r) { if (matches(r, true)) counts[r.discipline]++; });
+  var order = discs.map(function (d, i) { return { d: d, i: i, n: counts[d] }; })
+    .sort(function (a, b) {
+      return (a.n > 0 ? 0 : 1) - (b.n > 0 ? 0 : 1) || a.i - b.i;
+    });
+  // 重建列表会丢失键盘焦点，记下当前聚焦的复选框，建完后恢复
+  var active = document.activeElement;
+  var focusValue = null;
+  if (active && discList.contains(active) && active.type === "checkbox" &&
+      active.matches(":focus-visible")) {
+    focusValue = active.value;
+  }
+  discList.innerHTML = order.map(function (o) {
+    var checked = !!state.discs[o.d];
+    return '<label class="disc-item' + (checked ? " checked" : "") +
+      (o.n === 0 ? ' zero" title="当前筛选下无刊物' : "") + '">' +
+      '<input type="checkbox" value="' + esc(o.d) + '"' + (checked ? " checked" : "") + ">" +
+      '<span class="nm">' + esc(o.d) + '</span><span class="n">' + o.n + "</span></label>";
+  }).join("");
+  if (focusValue !== null) {
+    discList.querySelectorAll('input[type="checkbox"]').forEach(function (cb) {
+      if (cb.value === focusValue) cb.focus({ preventScroll: true });
+    });
+  }
+}
+renderDiscFacets();
 function setDiscExpanded(open) {
   discBody.hidden = !open;
   discHead.setAttribute("aria-expanded", String(open));
@@ -533,9 +567,9 @@ document.getElementById("reset").addEventListener("click", function () {
   syncControls(); render();
 });
 
-function matches(r) {
+function matches(r, ignoreDisc) {
   if (state.tier !== "全部" && r.tier !== state.tier) return false;
-  if (state.discCount && !state.discs[r.discipline]) return false;
+  if (!ignoreDisc && state.discCount && !state.discs[r.discipline]) return false;
   if (state.lang !== "全部" && r.language !== state.lang) return false;
   if (state.pub !== "全部" && r.publisher_base !== state.pub) return false;
   if (!state.q) return true;
@@ -587,7 +621,8 @@ function rowHtml(r, i) {
 }
 
 function render() {
-  current = DATA.filter(matches);
+  renderDiscFacets();
+  current = DATA.filter(function (r) { return matches(r); });
   var parts = [];
   if (state.discCount === 1) parts.push(Object.keys(state.discs)[0]);
   else if (state.discCount > 1) parts.push(state.discCount + " 个学科");
