@@ -414,6 +414,11 @@ function choosePub(p) {
   syncControls(); render();
 }
 pubInput.addEventListener("focus", function () { openPub(); pubInput.select(); });
+// 选中出版商后输入框仍保持焦点，再次点击不会触发 focus 事件，
+// 需在此直接重开列表（面板已打开时点击只移动光标，不重置）
+pubInput.addEventListener("click", function () {
+  if (pubPanel.hidden) { openPub(); pubInput.select(); }
+});
 pubInput.addEventListener("input", function () { pubActive = -1; renderPubPanel(); pubPanel.hidden = false; });
 pubInput.addEventListener("keydown", function (e) {
   if (e.key === "ArrowDown" || e.key === "ArrowUp") {
@@ -444,7 +449,10 @@ pubPanel.addEventListener("mousedown", function (e) {
 });
 document.getElementById("pubChev").addEventListener("mousedown", function (e) {
   e.preventDefault();
-  if (pubPanel.hidden) { pubInput.focus(); } else { closePub(); }
+  // 不能只靠 pubInput.focus() 打开：选中出版商后输入框仍有焦点，
+  // focus() 是空操作、不会触发 focus 事件，列表便打不开。直接打开。
+  if (pubPanel.hidden) { openPub(); pubInput.focus(); pubInput.select(); }
+  else { closePub(); }
 });
 document.addEventListener("mousedown", function (e) {
   if (!pubPanel.hidden && !pubBox.contains(e.target)) closePub();
