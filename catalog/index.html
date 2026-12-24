@@ -331,6 +331,26 @@
   .leg-item .go{color:var(--ink3);font-size:14px;flex:none}
   .leg-item[aria-pressed="true"]{background:var(--surface2);color:var(--ink);font-weight:600;box-shadow:inset 0 0 0 1.5px var(--focus)}
   .leg-item.dim{opacity:.45}
+  /* 条形图：整行可点击筛选，条长按本卡最大值缩放，数字为种数与占比 */
+  .bars{display:flex;flex-direction:column;gap:1px;margin-top:4px}
+  .bar-item{
+    display:grid;grid-template-columns:8.6em 1fr auto;align-items:center;gap:10px;
+    width:100%;border:0;background:transparent;border-radius:8px;
+    padding:6px 8px;min-height:36px;font-size:13.5px;color:var(--ink2);text-align:left;
+  }
+  .wide .bar-item{grid-template-columns:13.6em 1fr auto}
+  .bar-item:hover{background:var(--surface2);color:var(--ink)}
+  .bar-lb{line-height:1.35;overflow-wrap:anywhere}
+  .bar-track{height:16px;border-radius:4px;background:var(--track);overflow:hidden}
+  .bar-fill{display:block;height:100%;border-radius:4px;transition:width .3s ease}
+  .bar-num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--ink);min-width:5.4em}
+  .bar-num .pct{color:var(--ink3);font-size:12px;margin-left:4px}
+  .bar-item[aria-pressed="true"]{background:var(--surface2);color:var(--ink);font-weight:600;box-shadow:inset 0 0 0 1.5px var(--focus)}
+  .bar-item.dim{opacity:.45}
+  @media (max-width:560px){
+    .bar-item,.wide .bar-item{grid-template-columns:6.4em 1fr auto;gap:8px}
+    .bar-num{min-width:0}
+  }
   @media (max-width:560px){
     .pie-wrap{flex-direction:column;align-items:center;gap:10px}
     .pie-svg,.wide .pie-svg{width:178px;height:178px}
@@ -338,7 +358,7 @@
     .wide .legend{grid-template-columns:1fr}
   }
   @media (prefers-reduced-motion:reduce){
-    .slice,.filter-toggle .chev,.disc-head .chev{transition:none}
+    .slice,.bar-fill,.filter-toggle .chev,.disc-head .chev{transition:none}
   }
   .ov-tools{margin-top:20px}
   .ov-tools h2{margin:0 0 4px;font-size:17px;font-weight:700}
@@ -496,7 +516,7 @@
   <div class="wrap">
     <div class="ov">
       <section class="ov-card ov-intro" aria-label="去重说明">
-        <p>目录 1,741 条中，同一刊物常被多个学科同时收录。按规范刊名与 ISSN 去重后共 <b>1,618 种</b>：其中 <b>117 种</b>在目录中出现 2 次以上（111 种出现 2 次、6 种出现 3 次），116 种同属 2 个以上学科，另有 1 种在同一学科内重复收录。以下六张饼图均以去重后的 1,618 种为基数（学科类别按归属次数计）；<b>级别、语种、学科类别</b>三张可<b>点击扇区下钻</b>查看子类构成并切换子类维度，可返回上一级。点击任一扇区或图例同时筛选下方唯一刊列表，多个维度可叠加，点列表上方的筛选标签可取消。</p>
+        <p>目录 1,741 条中，同一刊物常被多个学科同时收录。按规范刊名与 ISSN 去重后共 <b>1,618 种</b>：其中 <b>117 种</b>在目录中出现 2 次以上（111 种出现 2 次、6 种出现 3 次），116 种同属 2 个以上学科，另有 1 种在同一学科内重复收录。以下六张图表均以去重后的 1,618 种为基数（学科类别按归属次数计）：前四张（出版国别、出版机构类型、出版周期、级别）为条形图，<b>语种、学科类别</b>两张饼图可<b>点击扇区下钻</b>查看子类构成并切换子类维度，可返回上一级。点击任一条形、扇区或图例同时筛选下方唯一刊列表，多个维度可叠加，点列表上方的筛选标签可取消。</p>
         <div class="ov-stats">
           <div class="ov-stat"><div class="v">1,741<span class="u">条</span></div><div class="k">目录条目（92 档）</div></div>
           <div class="ov-stat"><div class="v">1,618<span class="u">种</span></div><div class="k">去重后刊物</div></div>
@@ -516,7 +536,7 @@
             <button type="button" data-scope="国际" aria-pressed="false">国际刊物<span class="n">1,459 种</span></button>
           </div>
         </div>
-        <p class="ov-note" style="margin-top:10px">口径：<b>国内刊物</b> = 中文期刊目录 154 种 + 出版国别为中国但列入国际学科的 5 种（《中国法学》英文版等），共 <b>159 种</b>，在目录中占 161 条（含《中国社会科学》《经济研究》在国际学科中的重复条目）；<b>国际刊物</b> = 其余 <b>1,459 种</b>，占 1,580 条。切换上方范围，下方六张饼图与唯一刊列表随之只看该类刊物，占比改以该类种数为分母（学科类别以归属次数为分母）。</p>
+        <p class="ov-note" style="margin-top:10px">口径：<b>国内刊物</b> = 中文期刊目录 154 种 + 出版国别为中国但列入国际学科的 5 种（《中国法学》英文版等），共 <b>159 种</b>，在目录中占 161 条（含《中国社会科学》《经济研究》在国际学科中的重复条目）；<b>国际刊物</b> = 其余 <b>1,459 种</b>，占 1,580 条。切换上方范围，下方六张图表与唯一刊列表随之只看该类刊物，占比改以该类种数为分母（学科类别以归属次数为分母）。</p>
         <div class="cmp-legend">
           <span><i style="background:#a63a47"></i>国内刊物 <b>159 种</b>（9.8%）</span>
           <span><i style="background:#31598c"></i>国际刊物 <b>1,459 种</b>（90.2%）</span>
@@ -988,20 +1008,21 @@ UDATA.forEach(function (r) {
     return TIER_ORDER.indexOf(a) - TIER_ORDER.indexOf(b);
   })[0]);
 });
+/* 前四维条形图，语种与学科类别为可下钻饼图 */
 var OV_DIMS = [
-  { key: "country", title: "出版国别", idx: 5,
-    desc: "按出版商总部所在地推定，并非刊物注册地；“其他/未核实”为出版商所在地未能确认者。点击扇区筛选下方列表，再次点击取消。" },
-  { key: "type", title: "出版机构类型", idx: 6,
-    desc: "按出版商性质归类：商业出版社、学协会、大学出版社、高校、科研机构/杂志社、会议等。点击扇区筛选下方列表，再次点击取消。" },
-  { key: "tier", title: "级别", idx: 12, drill: true, order: TIER_ORDER,
-    desc: "按每种刊物的最高级别计。点击扇区下钻查看该级别的学科构成，并筛选下方列表。" },
+  { key: "country", title: "出版国别", idx: 5, chart: "bar",
+    desc: "按出版商总部所在地推定，并非刊物注册地；“其他/未核实”为出版商所在地未能确认者。点击条形筛选下方列表，再次点击取消。" },
+  { key: "type", title: "出版机构类型", idx: 6, chart: "bar",
+    desc: "按出版商性质归类：商业出版社、学协会、大学出版社、高校、科研机构/杂志社、会议等。点击条形筛选下方列表，再次点击取消。" },
+  { key: "freq", title: "出版周期", idx: 7, wide: true, chart: "bar",
+    desc: "仅年会与少数刊物已核实周期，未核实者灰色示之，其中一类多为双月刊或月刊。点击条形筛选下方列表，再次点击取消。",
+    order: ["年会（每年1届）", "季刊", "月刊", "周刊", "年刊", "未核实（多为双月刊/月刊）", "未核实"] },
+  { key: "tier", title: "级别", idx: 12, chart: "bar", order: TIER_ORDER,
+    desc: "按每种刊物的最高级别计。点击条形筛选下方列表，再次点击取消。" },
   { key: "lang", title: "语种", idx: 4, drill: true,
     desc: "按刊物主要语种计；双语刊单列。点击扇区下钻查看该语种的学科构成，并筛选下方列表。" },
   { key: "disc", title: "学科类别", idx: 8, multi: true, wide: true, drill: true,
-    desc: "按所属学科分别计数，跨学科刊物在每个学科各计一次，占比以学科归属总次数为分母。点击扇区下钻查看该学科的级别构成，并筛选下方列表。" },
-  { key: "freq", title: "出版周期", idx: 7, wide: true,
-    desc: "仅年会与少数刊物已核实周期，未核实者灰色示之，其中一类多为双月刊或月刊。点击扇区筛选下方列表，再次点击取消。",
-    order: ["年会（每年1届）", "季刊", "月刊", "周刊", "年刊", "未核实（多为双月刊/月刊）", "未核实"] }
+    desc: "按所属学科分别计数，跨学科刊物在每个学科各计一次，占比以学科归属总次数为分母。点击扇区下钻查看该学科的级别构成，并筛选下方列表。" }
 ];
 var DIM_BY_KEY = {};
 OV_DIMS.forEach(function (d) { DIM_BY_KEY[d.key] = d; });
@@ -1155,6 +1176,25 @@ function ovLegend(card, dim, items, total, canDrill) {
       (canDrill ? '<span class="go" aria-hidden="true">›</span>' : "") + "</button>";
   }).join("") + "</div>";
 }
+function ovBars(card, dim, items, total) {
+  var max = items.reduce(function (m, it) { return Math.max(m, it.n); }, 0);
+  return '<div class="bars" role="group" aria-label="' + dim.title + '条形图">' +
+    items.map(function (it) {
+      var pctTxt = ovPctTxt(it.n, total);
+      var selected = ovState[dim.key] === it.label;
+      var dimmed = !!ovState[dim.key] && !selected;
+      return '<button type="button" class="bar-item' + (dimmed ? " dim" : "") +
+        '" data-card="' + card.key + '" data-dim="' + dim.key + '" data-val="' + ovEsc(it.label) +
+        '" aria-pressed="' + selected + '" aria-label="筛选：' + dim.title + " " +
+        ovEsc(ovValLabel(dim.key, it.label)) + "，" + it.n + " 种，占 " + pctTxt + '">' +
+        '<span class="bar-lb">' + ovEsc(ovValLabel(dim.key, it.label)) + "</span>" +
+        '<span class="bar-track"><span class="bar-fill" style="width:' +
+        (max ? Math.max(it.n / max * 100, 0.8).toFixed(1) : 0) +
+        "%;background:" + ovColor(dim, it.label) + '"></span></span>' +
+        '<span class="bar-num">' + it.n.toLocaleString("zh-CN") +
+        '<span class="pct">' + pctTxt + "</span></span></button>";
+    }).join("") + "</div>";
+}
 function ovRenderCharts() {
   ovGrid.innerHTML = OV_DIMS.map(function (card) {
     var path = card.drill ? ovDrill[card.key] : [];
@@ -1197,8 +1237,11 @@ function ovRenderCharts() {
       '" aria-label="' + ovEsc(title) + '">' +
       '<div class="pie-head"><h2 tabindex="-1">' + ovEsc(title) + "</h2>" + back + "</div>" +
       crumbs + '<p class="desc">' + desc + "</p>" + subRow +
-      '<div class="pie-wrap">' + ovPieSvg(card, dim, items, total, canDrill) +
-      ovLegend(card, dim, items, total, canDrill) + "</div></section>";
+      (card.chart === "bar"
+        ? ovBars(card, dim, items, total)
+        : '<div class="pie-wrap">' + ovPieSvg(card, dim, items, total, canDrill) +
+          ovLegend(card, dim, items, total, canDrill) + "</div>") +
+      "</section>";
   }).join("");
 }
 /* 取消某维筛选时，一并退掉各卡片路径中该维及其之后的下钻层 */
