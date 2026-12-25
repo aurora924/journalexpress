@@ -299,17 +299,19 @@
   .crumbs{margin:2px 0 0;font-size:13px;color:var(--ink2)}
   .crumbs b{color:var(--ink)}
   .sub-row{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:8px;font-size:13px;color:var(--ink2)}
-  .sub-seg{display:inline-flex;background:var(--surface2);border-radius:9px;padding:3px;gap:2px}
+  .sub-seg{display:inline-flex;flex-wrap:wrap;background:var(--surface2);border-radius:9px;padding:3px;gap:2px}
   .sub-seg button{
-    border:0;background:transparent;border-radius:7px;min-height:32px;padding:4px 14px;
-    font-size:13.5px;font-weight:600;color:var(--ink2);
+    border:0;background:transparent;border-radius:7px;min-height:32px;padding:4px 11px;
+    font-size:13.5px;font-weight:600;color:var(--ink2);white-space:nowrap;
   }
   .sub-seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
   .pie-wrap{display:flex;gap:18px;align-items:flex-start;margin-top:8px}
-  .pie-svg{width:196px;height:196px;flex:none;margin-top:6px}
-  .wide .pie-svg{width:216px;height:216px}
-  .slice{cursor:pointer;stroke:var(--surface);stroke-width:1.5;transition:opacity .15s ease}
+  .pie-svg{width:208px;height:208px;flex:none;margin-top:6px}
+  .wide .pie-svg{width:224px;height:224px}
+  .slice{cursor:pointer;stroke:var(--surface);stroke-width:1.5;stroke-linejoin:round;transition:opacity .15s ease}
   .slice:hover{opacity:.82}
+  .pie-svg.has-hl .slice{opacity:.3}
+  .pie-svg.has-hl .slice.hl{opacity:1;stroke:var(--focus);stroke-width:2.5}
   .slice:focus{outline:none}
   .slice:focus-visible{stroke:var(--focus);stroke-width:2.5}
   .slice.sel{stroke:var(--focus);stroke-width:2.5}
@@ -331,26 +333,6 @@
   .leg-item .go{color:var(--ink3);font-size:14px;flex:none}
   .leg-item[aria-pressed="true"]{background:var(--surface2);color:var(--ink);font-weight:600;box-shadow:inset 0 0 0 1.5px var(--focus)}
   .leg-item.dim{opacity:.45}
-  /* 条形图：整行可点击筛选，条长按本卡最大值缩放，数字为种数与占比 */
-  .bars{display:flex;flex-direction:column;gap:1px;margin-top:4px}
-  .bar-item{
-    display:grid;grid-template-columns:8.6em 1fr auto;align-items:center;gap:10px;
-    width:100%;border:0;background:transparent;border-radius:8px;
-    padding:6px 8px;min-height:36px;font-size:13.5px;color:var(--ink2);text-align:left;
-  }
-  .wide .bar-item{grid-template-columns:13.6em 1fr auto}
-  .bar-item:hover{background:var(--surface2);color:var(--ink)}
-  .bar-lb{line-height:1.35;overflow-wrap:anywhere}
-  .bar-track{height:16px;border-radius:4px;background:var(--track);overflow:hidden}
-  .bar-fill{display:block;height:100%;border-radius:4px;transition:width .3s ease}
-  .bar-num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--ink);min-width:5.4em}
-  .bar-num .pct{color:var(--ink3);font-size:12px;margin-left:4px}
-  .bar-item[aria-pressed="true"]{background:var(--surface2);color:var(--ink);font-weight:600;box-shadow:inset 0 0 0 1.5px var(--focus)}
-  .bar-item.dim{opacity:.45}
-  @media (max-width:560px){
-    .bar-item,.wide .bar-item{grid-template-columns:6.4em 1fr auto;gap:8px}
-    .bar-num{min-width:0}
-  }
   @media (max-width:560px){
     .pie-wrap{flex-direction:column;align-items:center;gap:10px}
     .pie-svg,.wide .pie-svg{width:178px;height:178px}
@@ -358,7 +340,7 @@
     .wide .legend{grid-template-columns:1fr}
   }
   @media (prefers-reduced-motion:reduce){
-    .slice,.bar-fill,.filter-toggle .chev,.disc-head .chev{transition:none}
+    .slice,.filter-toggle .chev,.disc-head .chev{transition:none}
   }
   .ov-tools{margin-top:20px}
   .ov-tools h2{margin:0 0 4px;font-size:17px;font-weight:700}
@@ -516,7 +498,7 @@
   <div class="wrap">
     <div class="ov">
       <section class="ov-card ov-intro" aria-label="去重说明">
-        <p>目录 1,741 条中，同一刊物常被多个学科同时收录。按规范刊名与 ISSN 去重后共 <b>1,618 种</b>：其中 <b>117 种</b>在目录中出现 2 次以上（111 种出现 2 次、6 种出现 3 次），116 种同属 2 个以上学科，另有 1 种在同一学科内重复收录。以下六张图表均以去重后的 1,618 种为基数（学科类别按归属次数计）：前四张（出版国别、出版机构类型、出版周期、级别）为条形图，<b>语种、学科类别</b>两张饼图可<b>点击扇区下钻</b>查看子类构成并切换子类维度，可返回上一级。点击任一条形、扇区或图例同时筛选下方唯一刊列表，多个维度可叠加，点列表上方的筛选标签可取消。</p>
+        <p>目录 1,741 条中，同一刊物常被多个学科同时收录。按规范刊名与 ISSN 去重后共 <b>1,618 种</b>：其中 <b>117 种</b>在目录中出现 2 次以上（111 种出现 2 次、6 种出现 3 次），116 种同属 2 个以上学科，另有 1 种在同一学科内重复收录。以下六张环形饼图（出版国别、出版机构类型、出版周期、级别、语种、学科类别）均以去重后的 1,618 种为基数（学科类别按归属次数计），每张都可<b>点击扇区或图例下钻</b>查看子类构成，下钻后可切换子类维度、可返回上一级。点击同时筛选下方唯一刊列表，多个维度可叠加，点列表上方的筛选标签可取消。</p>
         <div class="ov-stats">
           <div class="ov-stat"><div class="v">1,741<span class="u">条</span></div><div class="k">目录条目（92 档）</div></div>
           <div class="ov-stat"><div class="v">1,618<span class="u">种</span></div><div class="k">去重后刊物</div></div>
@@ -1008,32 +990,34 @@ UDATA.forEach(function (r) {
     return TIER_ORDER.indexOf(a) - TIER_ORDER.indexOf(b);
   })[0]);
 });
-/* 前四维条形图，语种与学科类别为可下钻饼图 */
+/* 六维全部为可下钻环形饼图 */
 var OV_DIMS = [
-  { key: "country", title: "出版国别", idx: 5, chart: "bar",
-    desc: "按出版商总部所在地推定，并非刊物注册地；“其他/未核实”为出版商所在地未能确认者。点击条形筛选下方列表，再次点击取消。" },
-  { key: "type", title: "出版机构类型", idx: 6, chart: "bar",
-    desc: "按出版商性质归类：商业出版社、学协会、大学出版社、高校、科研机构/杂志社、会议等。点击条形筛选下方列表，再次点击取消。" },
-  { key: "freq", title: "出版周期", idx: 7, wide: true, chart: "bar",
-    desc: "仅年会与少数刊物已核实周期，未核实者灰色示之，其中一类多为双月刊或月刊。点击条形筛选下方列表，再次点击取消。",
+  { key: "country", title: "出版国别", idx: 5,
+    desc: "按出版商总部所在地推定，并非刊物注册地；“其他/未核实”为出版商所在地未能确认者。点击扇区或图例下钻查看子类构成，并筛选下方列表。" },
+  { key: "type", title: "出版机构类型", idx: 6,
+    desc: "按出版商性质归类：商业出版社、学协会、大学出版社、高校、科研机构/杂志社、会议等。点击扇区或图例下钻查看子类构成，并筛选下方列表。" },
+  { key: "freq", title: "出版周期", idx: 7, wide: true,
+    desc: "仅年会与少数刊物已核实周期，未核实者灰色示之，其中一类多为双月刊或月刊。点击扇区或图例下钻查看子类构成，并筛选下方列表。",
     order: ["年会（每年1届）", "季刊", "月刊", "周刊", "年刊", "未核实（多为双月刊/月刊）", "未核实"] },
-  { key: "tier", title: "级别", idx: 12, chart: "bar", order: TIER_ORDER,
-    desc: "按每种刊物的最高级别计。点击条形筛选下方列表，再次点击取消。" },
-  { key: "lang", title: "语种", idx: 4, drill: true,
-    desc: "按刊物主要语种计；双语刊单列。点击扇区下钻查看该语种的学科构成，并筛选下方列表。" },
-  { key: "disc", title: "学科类别", idx: 8, multi: true, wide: true, drill: true,
-    desc: "按所属学科分别计数，跨学科刊物在每个学科各计一次，占比以学科归属总次数为分母。点击扇区下钻查看该学科的级别构成，并筛选下方列表。" }
+  { key: "tier", title: "级别", idx: 12, order: TIER_ORDER,
+    desc: "按每种刊物的最高级别计。点击扇区或图例下钻查看该级别的学科构成，并筛选下方列表。" },
+  { key: "lang", title: "语种", idx: 4,
+    desc: "按刊物主要语种计；双语刊单列。点击扇区或图例下钻查看该语种的学科构成，并筛选下方列表。" },
+  { key: "disc", title: "学科类别", idx: 8, multi: true, wide: true,
+    desc: "按所属学科分别计数，跨学科刊物在每个学科各计一次，占比以学科归属总次数为分母。点击扇区或图例下钻查看该学科的级别构成，并筛选下方列表。" }
 ];
 var DIM_BY_KEY = {};
 OV_DIMS.forEach(function (d) { DIM_BY_KEY[d.key] = d; });
-/* 可下钻的三维：互为子类，默认子类为下钻后先看的构成 */
-var TRIO = ["tier", "lang", "disc"];
-var DEFAULT_SUB = { tier: "disc", lang: "disc", disc: "tier" };
+/* 六维互为子类：下钻后先看默认子类构成，可切换为其余任一维 */
+var ALL_KEYS = OV_DIMS.map(function (d) { return d.key; });
+var DEFAULT_SUB = { country: "type", type: "country", freq: "disc",
+                    tier: "disc", lang: "disc", disc: "tier" };
+var SUB_PRIORITY = ["disc", "tier", "type", "country", "lang", "freq"];
 var GREY = { "其他/未核实": 1, "其他": 1, "未核实": 1, "未核实（多为双月刊/月刊）": 1 };
 var ovState = { scope: "全部", country: null, type: null, tier: null, lang: null, freq: null, disc: null, q: "", shown: 100 };
-/* 每张可下钻卡片的下钻路径 [{dim, val}] 与当前子类维度 */
-var ovDrill = { tier: [], lang: [], disc: [] };
-var ovSub = { tier: "disc", lang: "disc", disc: "tier" };
+/* 每张卡片的下钻路径 [{dim, val}] 与当前展示的子类维度 */
+var ovDrill = {}, ovSub = {};
+ALL_KEYS.forEach(function (k) { ovDrill[k] = []; ovSub[k] = DEFAULT_SUB[k]; });
 
 function ovEsc(s) {
   return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
@@ -1072,7 +1056,7 @@ function ovColor(dim, label) {
     var special = LABEL_COLORS[dim.key] || {};
     Object.keys(special).forEach(function (k) { map[k] = special[k]; used[special[k]] = 1; });
     ovCounts(dim, UDATA).forEach(function (it, i) {
-      if (map[it.label]) return;
+      if (map[it.label] || GREY[it.label]) return;
       if (dim.key === "disc") {
         /* 27 个学科用黄金角色相拉开区分，明度交替 */
         map[it.label] = "hsl(" + Math.round((i * 137.508) % 360) + ",42%," + (i % 2 ? 52 : 40) + "%)";
@@ -1092,15 +1076,20 @@ function ovRowHas(r, dimKey, val) {
   var d = DIM_BY_KEY[dimKey];
   return d.multi ? r[d.idx].indexOf(val) !== -1 : r[d.idx] === val;
 }
-/* 卡片当前展示的维度：未下钻为卡片自身，下钻一层为所选子类，两层为剩余一维 */
 function ovShownDim(card) {
-  var path = ovDrill[card.key];
-  if (!path.length) return card;
-  if (path.length === 1) return DIM_BY_KEY[ovSub[card.key]];
-  var rest = TRIO.filter(function (k) {
-    return path.every(function (p) { return p.dim !== k; });
-  });
-  return DIM_BY_KEY[rest[0]];
+  return ovDrill[card.key].length ? DIM_BY_KEY[ovSub[card.key]] : card;
+}
+/* 下钻一层后先看的子类：默认子类若已在路径中，按优先级取未用过的一维 */
+function ovNextSub(cardKey) {
+  var path = ovDrill[cardKey];
+  var used = {};
+  path.forEach(function (p) { used[p.dim] = 1; });
+  var cand = DEFAULT_SUB[path[path.length - 1].dim];
+  if (!used[cand]) return cand;
+  for (var i = 0; i < SUB_PRIORITY.length; i++) {
+    if (!used[SUB_PRIORITY[i]]) return SUB_PRIORITY[i];
+  }
+  return cand;
 }
 function ovPathRows(card) {
   var rows = ovSubset();
@@ -1176,59 +1165,45 @@ function ovLegend(card, dim, items, total, canDrill) {
       (canDrill ? '<span class="go" aria-hidden="true">›</span>' : "") + "</button>";
   }).join("") + "</div>";
 }
-function ovBars(card, dim, items, total) {
-  var max = items.reduce(function (m, it) { return Math.max(m, it.n); }, 0);
-  return '<div class="bars" role="group" aria-label="' + dim.title + '条形图">' +
-    items.map(function (it) {
-      var pctTxt = ovPctTxt(it.n, total);
-      var selected = ovState[dim.key] === it.label;
-      var dimmed = !!ovState[dim.key] && !selected;
-      return '<button type="button" class="bar-item' + (dimmed ? " dim" : "") +
-        '" data-card="' + card.key + '" data-dim="' + dim.key + '" data-val="' + ovEsc(it.label) +
-        '" aria-pressed="' + selected + '" aria-label="筛选：' + dim.title + " " +
-        ovEsc(ovValLabel(dim.key, it.label)) + "，" + it.n + " 种，占 " + pctTxt + '">' +
-        '<span class="bar-lb">' + ovEsc(ovValLabel(dim.key, it.label)) + "</span>" +
-        '<span class="bar-track"><span class="bar-fill" style="width:' +
-        (max ? Math.max(it.n / max * 100, 0.8).toFixed(1) : 0) +
-        "%;background:" + ovColor(dim, it.label) + '"></span></span>' +
-        '<span class="bar-num">' + it.n.toLocaleString("zh-CN") +
-        '<span class="pct">' + pctTxt + "</span></span></button>";
-    }).join("") + "</div>";
-}
 function ovRenderCharts() {
   ovGrid.innerHTML = OV_DIMS.map(function (card) {
-    var path = card.drill ? ovDrill[card.key] : [];
-    var dim = card.drill ? ovShownDim(card) : card;
-    var rows = card.drill ? ovPathRows(card) : ovSubset();
+    var path = ovDrill[card.key];
+    var dim = ovShownDim(card);
+    var rows = ovPathRows(card);
     var items = ovCounts(dim, rows);
     var total = items.reduce(function (sum, it) { return sum + it.n; }, 0);
-    var canDrill = !!card.drill && path.length < 2;
+    /* 路径至多五层，第六维为最细一层，只能筛选不能再下钻 */
+    var canDrill = path.length < ALL_KEYS.length - 1;
     var title = path.length
-      ? path.map(function (p) { return ovValLabel(p.dim, p.val); }).join(" · ") +
+      ? ovValLabel(path[path.length - 1].dim, path[path.length - 1].val) +
         " · " + dim.title + "构成"
       : card.title;
     var desc;
     if (path.length) {
       desc = "共 " + rows.length.toLocaleString("zh-CN") + " 种刊物。" +
-        (canDrill ? "点击扇区继续下钻，并筛选下方列表。"
-                  : "已是最细一层，点击扇区筛选下方列表，再次点击取消。") +
+        (canDrill ? "点击扇区或图例继续下钻，并筛选下方列表。"
+                  : "已是最细一层，点击扇区或图例筛选下方列表，再次点击取消。") +
         (dim.multi ? "跨学科刊物在每个学科各计一次，占比以归属总次数为分母。" : "");
     } else {
       desc = card.desc;
     }
     var crumbs = path.length
-      ? '<p class="crumbs">' + path.map(function (p) {
-          return DIM_BY_KEY[p.dim].title + "：<b>" + ovEsc(ovValLabel(p.dim, p.val)) + "</b>";
+      ? '<p class="crumbs">' + path.map(function (pp) {
+          return DIM_BY_KEY[pp.dim].title + "：<b>" + ovEsc(ovValLabel(pp.dim, pp.val)) + "</b>";
         }).join(" › ") + "</p>"
       : "";
     var subRow = "";
-    if (path.length === 1) {
-      var opts = TRIO.filter(function (k) { return k !== path[0].dim; });
-      subRow = '<div class="sub-row"><span>子类构成</span><span class="sub-seg" role="group" aria-label="切换子类维度">' +
-        opts.map(function (k) {
-          return '<button type="button" data-subcard="' + card.key + '" data-sub="' + k +
-            '" aria-pressed="' + (ovSub[card.key] === k) + '">' + DIM_BY_KEY[k].title + "</button>";
-        }).join("") + "</span></div>";
+    if (path.length) {
+      var opts = ALL_KEYS.filter(function (k) {
+        return path.every(function (pp) { return pp.dim !== k; });
+      });
+      if (opts.length > 1) {
+        subRow = '<div class="sub-row"><span>子类构成</span><span class="sub-seg" role="group" aria-label="切换子类维度">' +
+          opts.map(function (k) {
+            return '<button type="button" data-subcard="' + card.key + '" data-sub="' + k +
+              '" aria-pressed="' + (ovSub[card.key] === k) + '">' + DIM_BY_KEY[k].title + "</button>";
+          }).join("") + "</span></div>";
+      }
     }
     var back = path.length
       ? '<button type="button" class="back-btn" data-back="' + card.key + '">← 返回上一级</button>'
@@ -1237,25 +1212,39 @@ function ovRenderCharts() {
       '" aria-label="' + ovEsc(title) + '">' +
       '<div class="pie-head"><h2 tabindex="-1">' + ovEsc(title) + "</h2>" + back + "</div>" +
       crumbs + '<p class="desc">' + desc + "</p>" + subRow +
-      (card.chart === "bar"
-        ? ovBars(card, dim, items, total)
-        : '<div class="pie-wrap">' + ovPieSvg(card, dim, items, total, canDrill) +
-          ovLegend(card, dim, items, total, canDrill) + "</div>") +
+      '<div class="pie-wrap">' + ovPieSvg(card, dim, items, total, canDrill) +
+      ovLegend(card, dim, items, total, canDrill) + "</div>" +
       "</section>";
   }).join("");
+}
+/* 退掉某卡片路径中第 idx 层及其之后，展示维度恢复为该层原维度 */
+function ovTruncatePath(cardKey, idx) {
+  var poppedDim = ovDrill[cardKey][idx].dim;
+  ovDrill[cardKey] = ovDrill[cardKey].slice(0, idx);
+  ovSub[cardKey] = ovDrill[cardKey].length ? poppedDim : DEFAULT_SUB[cardKey];
 }
 /* 取消某维筛选时，一并退掉各卡片路径中该维及其之后的下钻层 */
 function ovClearDim(dimKey) {
   ovState[dimKey] = null;
-  TRIO.forEach(function (k) {
+  ALL_KEYS.forEach(function (k) {
     var idx = -1;
-    ovDrill[k].forEach(function (p, i) { if (p.dim === dimKey && idx === -1) idx = i; });
-    if (idx !== -1) ovDrill[k] = ovDrill[k].slice(0, idx);
-    if (!ovDrill[k].length) ovSub[k] = DEFAULT_SUB[k];
+    ovDrill[k].forEach(function (pp, i) { if (pp.dim === dimKey && idx === -1) idx = i; });
+    if (idx !== -1) ovTruncatePath(k, idx);
   });
 }
 function ovClearAllDrill() {
-  TRIO.forEach(function (k) { ovDrill[k] = []; ovSub[k] = DEFAULT_SUB[k]; });
+  ALL_KEYS.forEach(function (k) { ovDrill[k] = []; ovSub[k] = DEFAULT_SUB[k]; });
+}
+/* 某维筛选被改成新值（或取消）后，其他卡片中以旧值为前提的下钻路径退回该层 */
+function ovSyncOtherPaths(cardKey, dimKey, val) {
+  ALL_KEYS.forEach(function (k) {
+    if (k === cardKey) return;
+    var idx = -1;
+    ovDrill[k].forEach(function (pp, i) {
+      if (pp.dim === dimKey && pp.val !== val && idx === -1) idx = i;
+    });
+    if (idx !== -1) ovTruncatePath(k, idx);
+  });
 }
 
 var ovList = document.getElementById("ovList");
@@ -1339,14 +1328,15 @@ function ovRefocus(cardKey) {
   if (target) target.focus({ preventScroll: true });
 }
 function ovSliceAction(cardKey, dimKey, val, viaKeyboard) {
-  var card = DIM_BY_KEY[cardKey];
-  if (card.drill && ovDrill[cardKey].length < 2) {
+  if (ovDrill[cardKey].length < ALL_KEYS.length - 1) {
     /* 下钻并筛选：记入路径，子类先看默认构成 */
     ovState[dimKey] = val;
+    ovSyncOtherPaths(cardKey, dimKey, val);
     ovDrill[cardKey].push({ dim: dimKey, val: val });
-    if (ovDrill[cardKey].length === 1) ovSub[cardKey] = DEFAULT_SUB[dimKey];
+    ovSub[cardKey] = ovNextSub(cardKey);
   } else {
     ovState[dimKey] = ovState[dimKey] === val ? null : val;
+    ovSyncOtherPaths(cardKey, dimKey, ovState[dimKey]);
   }
   ovState.shown = 100;
   ovRender();
@@ -1357,8 +1347,15 @@ ovGrid.addEventListener("click", function (e) {
   if (back) {
     var cardKey = back.getAttribute("data-back");
     var popped = ovDrill[cardKey].pop();
-    if (popped && ovState[popped.dim] === popped.val) ovState[popped.dim] = null;
-    if (!ovDrill[cardKey].length) ovSub[cardKey] = DEFAULT_SUB[cardKey];
+    if (popped) {
+      var stillUsed = ALL_KEYS.some(function (k) {
+        return ovDrill[k].some(function (pp) {
+          return pp.dim === popped.dim && pp.val === popped.val;
+        });
+      });
+      if (!stillUsed && ovState[popped.dim] === popped.val) ovState[popped.dim] = null;
+      ovSub[cardKey] = ovDrill[cardKey].length ? popped.dim : DEFAULT_SUB[cardKey];
+    }
     ovState.shown = 100;
     ovRender();
     if (e.detail === 0) ovRefocus(cardKey);
@@ -1379,6 +1376,28 @@ ovGrid.addEventListener("click", function (e) {
   ovSliceAction(b.getAttribute("data-card"), b.getAttribute("data-dim"),
                 b.getAttribute("data-val"), e.detail === 0);
 });
+function ovHighlight(target) {
+  var box = target && target.closest ? target.closest("[data-cardbox]") : null;
+  ovGrid.querySelectorAll(".pie-svg.has-hl").forEach(function (svg) {
+    svg.classList.remove("has-hl");
+    svg.querySelectorAll(".slice.hl").forEach(function (sl) { sl.classList.remove("hl"); });
+  });
+  if (!box) return;
+  var el = target.closest("[data-card][data-dim][data-val]");
+  if (!el || !box.contains(el)) return;
+  var svg = box.querySelector(".pie-svg");
+  if (!svg) return;
+  svg.querySelectorAll("path.slice").forEach(function (sl) {
+    if (sl.getAttribute("data-val") === el.getAttribute("data-val")) {
+      sl.classList.add("hl");
+      svg.classList.add("has-hl");
+    }
+  });
+}
+ovGrid.addEventListener("mouseover", function (e) { ovHighlight(e.target); });
+ovGrid.addEventListener("mouseleave", function () { ovHighlight(null); });
+ovGrid.addEventListener("focusin", function (e) { ovHighlight(e.target); });
+ovGrid.addEventListener("focusout", function () { ovHighlight(null); });
 ovGrid.addEventListener("keydown", function (e) {
   if (e.key !== "Enter" && e.key !== " ") return;
   var slice = e.target.closest ? e.target.closest("path.slice") : null;
