@@ -296,7 +296,9 @@
   /* ---------- 去重概况 ---------- */
   .ov{padding:18px 0 8px}
   .ov-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:18px}
-  .ov-intro p{margin:0;color:var(--ink2);font-size:14.5px}
+  .ov-head{display:flex;align-items:center;gap:8px}
+  .ov-head h2{margin:0;font-size:17px;font-weight:700}
+  .ov-intro p{margin:6px 0 0;color:var(--ink2);font-size:14.5px}
   .ov-intro p b{color:var(--ink)}
   .ov-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
   .ov-stat{background:var(--surface2);border-radius:11px;padding:13px 14px}
@@ -304,14 +306,31 @@
   .ov-stat .v .u{font-size:13px;font-weight:500;color:var(--ink2);margin-left:2px}
   .ov-stat .k{margin-top:3px;font-size:13px;color:var(--ink2);line-height:1.45}
   @media (max-width:720px){.ov-stats{grid-template-columns:repeat(2,1fr)}}
-  .ov-note{margin:14px 0 0;font-size:13px;color:var(--ink3);line-height:1.7}
+  /* ⓘ 说明按钮与气泡：口径/方法细节收进气泡，主界面只留短句与数字 */
+  .info-btn{
+    flex:none;width:22px;height:22px;border-radius:999px;border:1.5px solid var(--ink3);
+    background:transparent;color:var(--ink2);font-size:13px;font-style:italic;font-weight:700;
+    font-family:Georgia,"Times New Roman",serif;line-height:1;padding:0;
+    display:inline-flex;align-items:center;justify-content:center;
+  }
+  .info-btn:hover,.info-btn:focus-visible{color:var(--link);border-color:var(--link)}
+  .info-btn[aria-expanded="true"]{background:var(--link);border-color:var(--link);color:#fff}
+  .info-pop{
+    position:fixed;z-index:80;width:max-content;max-width:min(364px,calc(100vw - 24px));
+    max-height:calc(100dvh - 24px);overflow:auto;
+    background:var(--surface);border:1px solid var(--line);border-radius:12px;
+    box-shadow:0 10px 32px rgba(20,26,38,.18);padding:12px 14px;
+    font-size:13px;line-height:1.65;color:var(--ink2);
+  }
+  .info-pop p{margin:0}
+  .info-pop p + p{margin-top:8px}
+  .info-pop b{color:var(--ink)}
   .ov-grid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:14px}
   @media (min-width:920px){
     .ov-grid{grid-template-columns:1fr 1fr}
     .ov-card.wide{grid-column:1/-1}
   }
   .ov-card h2{margin:0;font-size:16.5px;font-weight:700}
-  .ov-card .desc{margin:4px 0 12px;font-size:13px;color:var(--ink2)}
   /* 饼图（环形）+ 图例：图例与扇区均可点击 */
   .pie-head{display:flex;align-items:center;gap:10px}
   .pie-head h2{flex:1;min-width:0}
@@ -320,7 +339,8 @@
     flex:none;border:1px solid var(--line);background:var(--surface2);border-radius:8px;
     min-height:34px;padding:5px 12px;font-size:13.5px;font-weight:600;color:var(--link);
   }
-  .crumbs{margin:2px 0 0;font-size:13px;color:var(--ink2)}
+  .crumbs{margin:4px 0 0;font-size:13px;color:var(--ink2)}
+  .crumbs .crumbs-n{color:var(--ink3);font-variant-numeric:tabular-nums}
   .crumbs b{color:var(--ink)}
   .sub-row{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:8px;font-size:13px;color:var(--ink2)}
   .sub-seg{display:inline-flex;flex-wrap:wrap;background:var(--surface2);border-radius:9px;padding:3px;gap:2px}
@@ -329,7 +349,7 @@
     font-size:13.5px;font-weight:600;color:var(--ink2);white-space:nowrap;
   }
   .sub-seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
-  .pie-wrap{display:flex;gap:18px;align-items:flex-start;margin-top:8px}
+  .pie-wrap{display:flex;gap:18px;align-items:flex-start;margin-top:12px}
   .pie-svg{width:208px;height:208px;flex:none;margin-top:6px}
   .wide .pie-svg{width:224px;height:224px}
   .slice{cursor:pointer;stroke:var(--surface);stroke-width:1.5;stroke-linejoin:round;transition:opacity .15s ease}
@@ -412,7 +432,6 @@
   .cmp-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:16px 18px}
   .cmp-card .pie-head h3{margin:0;font-size:15.5px;font-weight:700;flex:1;min-width:0}
   .cmp-card .pie-head h3:focus{outline:none}
-  .cmp-card .desc{margin:4px 0 6px;font-size:13px;color:var(--ink2)}
   /* 对照区同样为环形饼图：国内、国际各一张并排，可下钻 */
   .cmp-pair{display:grid;grid-template-columns:1fr 1fr;gap:6px 22px;align-items:start}
   .cmp-piebox{min-width:0}
@@ -532,34 +551,35 @@
   <div class="wrap">
     <div class="ov">
       <section class="ov-card ov-intro" aria-label="去重说明">
-        <p>目录 1,741 条中，同一刊物常被多个学科同时收录。按规范刊名与 ISSN 去重后共 <b>1,618 种</b>：其中 <b>117 种</b>在目录中出现 2 次以上（111 种出现 2 次、6 种出现 3 次），116 种同属 2 个以上学科，另有 1 种在同一学科内重复收录。其中 European Financial Review（已更名为 Review of Finance）与 Journal of the Market Research Society（已更名为 International Journal of Market Research）各与现刊名条目合并为一种，去重列表保留旧名称并标注现刊名，去重种数仍为 1,618 种。以下七张环形饼图（出版国别、出版机构类型、期刊类型、出版周期、级别、语种、学科类别）均以去重后的 1,618 种为基数（学科类别按归属次数计），每张都可<b>点击扇区或图例下钻</b>查看子类构成，下钻后可切换子类维度、可返回上一级。点击同时筛选下方唯一刊列表，多个维度可叠加，点列表上方的筛选标签可取消。</p>
+        <div class="ov-head">
+          <h2>去重概览</h2>
+          <button type="button" class="info-btn" data-info="intro" aria-expanded="false" aria-label="说明：去重方法与口径">i</button>
+        </div>
+        <p>1,741 条按规范刊名与 ISSN 去重为 <b>1,618 种</b>，117 种重复收录。点击饼图扇区或图例下钻，并筛选下方列表。</p>
         <div class="ov-stats">
           <div class="ov-stat"><div class="v">1,741<span class="u">条</span></div><div class="k">目录条目（92 档）</div></div>
           <div class="ov-stat"><div class="v">1,618<span class="u">种</span></div><div class="k">去重后刊物</div></div>
           <div class="ov-stat"><div class="v">117<span class="u">种</span></div><div class="k">重复收录的刊物</div></div>
           <div class="ov-stat"><div class="v">123<span class="u">条</span></div><div class="k">重复条目（1,741 − 1,618）</div></div>
         </div>
-        <p class="ov-note">口径说明：出版国别按出版商总部所在地推定，并非刊物注册地，如 Elsevier、Springer Nature 等跨国集团按总部所在国计；“其他/未核实”144 种为出版商所在地未能确认者。出版周期仅对年会及少数已核实刊物标注，1,483 种（91.7%）未核实，其中 152 种多为双月刊或月刊。学科类别按所属学科分别计数，跨学科刊物在每个学科各计一次，合计 1,740 次，饼图占比以归属总次数为分母。级别按每种刊物的最高级别计。期刊类型按期刊官网/出版社页面说明逐刊核实：Hybrid 1,110 种、订阅 261 种、会议录 115 种、OA（钻石/无APC）68 种、OA（金色）60 种、未核实 4 种；投稿参考（平均首次决定时间、审稿周期、录用率、APC）仅录页面明示值，无则不显示。p-ISSN/eISSN 部分为 OpenAlex 推定（793 种，ISSN-L 作 p-ISSN，行内标“推定”）。</p>
       </section>
 
 
       <section class="ov-card" style="margin-top:14px" aria-label="国际与国内刊物对照">
         <div class="cmp-head">
           <h2>国际 / 国内刊物对照</h2>
+          <button type="button" class="info-btn" data-info="cmp" aria-expanded="false" aria-label="说明：国内与国际刊物口径">i</button>
           <div class="tabs scope-seg" id="ovScopeSeg" role="group" aria-label="切换查看范围" style="margin-top:0">
             <button type="button" data-scope="全部" aria-pressed="true">全部<span class="n">1,618 种</span></button>
             <button type="button" data-scope="国内" aria-pressed="false">国内刊物<span class="n">159 种</span></button>
             <button type="button" data-scope="国际" aria-pressed="false">国际刊物<span class="n">1,459 种</span></button>
           </div>
         </div>
-        <p class="ov-note" style="margin-top:10px">口径：<b>国内刊物</b> = 中文期刊目录 154 种 + 出版国别为中国但列入国际学科的 5 种（《中国法学》英文版等），共 <b>159 种</b>，在目录中占 161 条（含《中国社会科学》《经济研究》在国际学科中的重复条目）；<b>国际刊物</b> = 其余 <b>1,459 种</b>，占 1,580 条。切换上方范围，下方七张图表与唯一刊列表随之只看该类刊物，占比改以该类种数为分母（学科类别以归属次数为分母）。下方对照图均为可下钻环形饼图。</p>
         <div class="cmp-legend">
           <span><i style="background:#a63a47"></i>国内刊物 <b>159 种</b>（9.8%）</span>
           <span><i style="background:#31598c"></i>国际刊物 <b>1,459 种</b>（90.2%）</span>
-          <span>每维国内、国际各一张环形饼图，扇区为该类刊物内部构成，图例为种数与占比；点击扇区或图例下钻，并按所点类别筛选下方列表</span>
         </div>
         <div class="cmp-grid" id="cmpGrid"></div>
-        <p class="ov-note">级别分布按每种刊物的最高级别计，合计与种数一致；学科按所属学科分别计数，跨学科刊物在每个学科各计一次，占比以学科归属总次数为分母。国内刊物全部为中文刊，高校主办占近三分之二；国际刊物以英语刊为主，商业出版社与学协会合计近四分之三。</p>
       </section>
 
       <div class="ov-grid" id="ovGrid"></div>
@@ -582,7 +602,7 @@
         </div>
       </section>
       <footer>
-        去重概况以 1,618 种唯一刊物为基数。出版国别按出版商总部所在地推定；出版机构类型按出版商性质归类（商业出版社、学协会、大学出版社、高校、科研机构/杂志社、会议等）；出版周期未核实者如实标注，不作推测。期刊类型按期刊官网/出版社页面说明核实，未核实 4 种如实标注；p-ISSN/eISSN 部分为推定（见上方口径说明）。
+        基数：去重后 1,618 种唯一刊物；口径细节见各标题旁 ⓘ。
       </footer>
     </div>
   </div>
@@ -1153,20 +1173,20 @@ UDATA.forEach(function (r) {
 /* 七维全部为可下钻环形饼图 */
 var OV_DIMS = [
   { key: "country", title: "出版国别", idx: 5,
-    desc: "按出版商总部所在地推定，并非刊物注册地；“其他/未核实”为出版商所在地未能确认者。点击扇区或图例下钻查看子类构成，并筛选下方列表。" },
+    info: "按出版商总部所在地推定，并非刊物注册地；Elsevier、Springer Nature 等跨国集团按总部所在国计。“其他/未核实”144 种为出版商所在地未能确认者。" },
   { key: "type", title: "出版机构类型", idx: 6,
-    desc: "按出版商性质归类：商业出版社、学协会、大学出版社、高校、科研机构/杂志社、会议等。点击扇区或图例下钻查看子类构成，并筛选下方列表。" },
+    info: "按出版商性质归类：商业出版社、学协会、大学出版社、高校、科研机构/杂志社、会议等。" },
   { key: "jtype", title: "期刊类型", idx: 13, order: OA_TYPES,
-    desc: "按期刊官网/出版社页面说明逐刊核实：Hybrid（订阅模式、可选付费单篇 OA）1,110 种、订阅 261 种、会议录 115 种、OA（钻石/无APC）68 种、OA（金色）60 种、未核实 4 种。点击扇区或图例下钻查看子类构成，并筛选下方列表。" },
+    info: "按期刊官网/出版社页面说明逐刊核实：Hybrid（订阅模式、可选付费单篇 OA）1,110 种、订阅 261 种、会议录 115 种、OA（钻石/无APC）68 种、OA（金色）60 种、未核实 4 种。" },
   { key: "freq", title: "出版周期", idx: 7,
-    desc: "仅年会与少数刊物已核实周期，未核实者灰色示之，其中一类多为双月刊或月刊。点击扇区或图例下钻查看子类构成，并筛选下方列表。",
+    info: "仅年会及少数已核实刊物标注周期，未核实者灰色示之、不作推测；1,483 种（91.7%）未核实，其中 152 种多为双月刊或月刊。",
     order: ["年会（每年1届）", "季刊", "月刊", "周刊", "年刊", "未核实（多为双月刊/月刊）", "未核实"] },
   { key: "tier", title: "级别", idx: 12, order: TIER_ORDER,
-    desc: "按每种刊物的最高级别计。点击扇区或图例下钻查看该级别的学科构成，并筛选下方列表。" },
+    info: "按每种刊物的最高级别计，合计与种数一致。" },
   { key: "lang", title: "语种", idx: 4,
-    desc: "按刊物主要语种计；双语刊单列。点击扇区或图例下钻查看该语种的学科构成，并筛选下方列表。" },
+    info: "按刊物主要语种计；双语刊单列。" },
   { key: "disc", title: "学科类别", idx: 8, multi: true, wide: true,
-    desc: "按所属学科分别计数，跨学科刊物在每个学科各计一次，占比以学科归属总次数为分母。点击扇区或图例下钻查看该学科的级别构成，并筛选下方列表。" }
+    info: "按所属学科分别计数，跨学科刊物在每个学科各计一次，合计 1,740 次，占比以学科归属总次数为分母。" }
 ];
 var DIM_BY_KEY = {};
 OV_DIMS.forEach(function (d) { DIM_BY_KEY[d.key] = d; });
@@ -1343,19 +1363,11 @@ function ovRenderCharts() {
       ? ovValLabel(path[path.length - 1].dim, path[path.length - 1].val) +
         " · " + dim.title + "构成"
       : card.title;
-    var desc;
-    if (path.length) {
-      desc = "共 " + rows.length.toLocaleString("zh-CN") + " 种刊物。" +
-        (canDrill ? "点击扇区或图例继续下钻，并筛选下方列表。"
-                  : "已是最细一层，点击扇区或图例筛选下方列表，再次点击取消。") +
-        (dim.multi ? "跨学科刊物在每个学科各计一次，占比以归属总次数为分母。" : "");
-    } else {
-      desc = card.desc;
-    }
     var crumbs = path.length
       ? '<p class="crumbs">' + path.map(function (pp) {
           return DIM_BY_KEY[pp.dim].title + "：<b>" + ovEsc(ovValLabel(pp.dim, pp.val)) + "</b>";
-        }).join(" › ") + "</p>"
+        }).join(" › ") + ' <span class="crumbs-n">共 ' +
+        rows.length.toLocaleString("zh-CN") + " 种</span></p>"
       : "";
     var subRow = "";
     if (path.length) {
@@ -1375,8 +1387,9 @@ function ovRenderCharts() {
       : "";
     return '<section class="ov-card' + (card.wide ? " wide" : "") + '" data-cardbox="' + card.key +
       '" aria-label="' + ovEsc(title) + '">' +
-      '<div class="pie-head"><h2 tabindex="-1">' + ovEsc(title) + "</h2>" + back + "</div>" +
-      crumbs + '<p class="desc">' + desc + "</p>" + subRow +
+      '<div class="pie-head"><h2 tabindex="-1">' + ovEsc(title) + "</h2>" +
+      infoBtn(dim.key, dim.title + "口径") + back + "</div>" +
+      crumbs + subRow +
       '<div class="pie-wrap">' + ovPieSvg(card, dim, items, total, canDrill) +
       ovLegend(card, dim, items, total, canDrill) + "</div>" +
       "</section>";
@@ -1705,18 +1718,6 @@ function renderComparison() {
       ? ovValLabel(path[path.length - 1].dim, path[path.length - 1].val) +
         " · " + shown.title + "构成对照"
       : dim.title;
-    var desc;
-    if (path.length) {
-      desc = "两图分别为国内、国际刊物在该构成中的占比" +
-        (shown.multi ? "（学科归属总次数为分母）" : "") + "。" +
-        (canDrill ? "点击扇区或图例继续下钻，并按所点类别（国内/国际）筛选下方列表。"
-                  : "已是最细一层，点击扇区或图例按所点类别筛选下方列表，再次点击取消。");
-    } else {
-      desc = (dim.note ? dim.note + "。" : "") +
-        "国内、国际各一张环形饼图，占比为该类刊物内部构成" +
-        (shown.multi ? "（学科归属总次数为分母）" : "") +
-        "；点击扇区或图例下钻查看子类构成，并按所点类别（国内/国际）筛选下方列表。";
-    }
     var crumbs = path.length
       ? '<p class="crumbs">' + path.map(function (pp) {
           return DIM_BY_KEY[pp.dim].title + "：<b>" + ovEsc(ovValLabel(pp.dim, pp.val)) + "</b>";
@@ -1755,8 +1756,9 @@ function renderComparison() {
     }).join("");
     return '<section class="cmp-card' + (dim.wide ? " wide" : "") + '" data-cmpbox="' + dim.key +
       '" aria-label="' + ovEsc(title) + '">' +
-      '<div class="pie-head"><h3 tabindex="-1">' + ovEsc(title) + "</h3>" + back + "</div>" +
-      crumbs + '<p class="desc">' + desc + "</p>" + subRow +
+      '<div class="pie-head"><h3 tabindex="-1">' + ovEsc(title) + "</h3>" +
+      infoBtn("cmp-" + dim.key, dim.title + "口径") + back + "</div>" +
+      crumbs + subRow +
       '<div class="cmp-pair">' + pair + "</div></section>";
   }).join("");
 }
@@ -1847,6 +1849,130 @@ cmpGrid.addEventListener("keydown", function (e) {
                  piebox ? piebox.getAttribute("data-group") : ovState.scope,
                  slice.getAttribute("data-dim"), slice.getAttribute("data-val"), true);
 });
+
+/* ---------- ⓘ 说明气泡：口径/方法细节收进气泡，主界面只留标题、数字与图表 ---------- */
+var INFO_TEXT = {
+  intro:
+    "<p><b>去重方法</b>：目录 1,741 条中同一刊物常被多个学科同时收录；按规范刊名与 ISSN 去重后共 1,618 种。其中 117 种出现 2 次以上（111 种出现 2 次、6 种出现 3 次），116 种同属 2 个以上学科，另有 1 种在同一学科内重复收录。</p>" +
+    "<p><b>已更名刊</b>：European Financial Review（已更名为 Review of Finance）与 Journal of the Market Research Society（已更名为 International Journal of Market Research）各与现刊名条目合并为一种；列表保留旧名称并标注现刊名，去重种数仍为 1,618 种。</p>" +
+    "<p><b>图表与筛选</b>：七张环形饼图（出版国别、出版机构类型、期刊类型、出版周期、级别、语种、学科类别）以 1,618 种为基数（学科类别按归属次数计）；点击扇区或图例下钻查看子类构成，下钻后可切换子类维度、返回上一级；点击同时筛选下方列表，多维度可叠加，点列表上方筛选标签可取消。</p>" +
+    "<p><b>ISSN 与投稿参考</b>：p-ISSN/eISSN 部分为 OpenAlex 推定（793 种，ISSN-L 作 p-ISSN，行内标“推定”）；投稿参考（平均首次决定时间、审稿周期、录用率、APC）仅录期刊页面明示值，无则不显示。</p>",
+  cmp:
+    "<p><b>口径</b>：国内刊物 = 中文期刊目录 154 种 + 出版国别为中国但列入国际学科的 5 种（《中国法学》英文版等），共 159 种，在目录中占 161 条（含《中国社会科学》《经济研究》在国际学科中的重复条目）；国际刊物 = 其余 1,459 种，占 1,580 条。</p>" +
+    "<p><b>切换范围</b>：上方切换全部 / 国内 / 国际，下方七张图表与唯一刊列表随之只看该类刊物，占比改以该类种数为分母（学科类别以归属次数为分母）。</p>" +
+    "<p><b>对照图</b>：每维国内、国际各一张环形饼图，扇区为该类刊物内部构成，图例为种数与占比；点击扇区或图例下钻，并按所点类别（国内/国际）筛选下方列表。</p>" +
+    "<p><b>构成特征</b>：国内刊物全部为中文刊，高校主办占近三分之二；国际刊物以英语刊为主，商业出版社与学协会合计近四分之三。</p>"
+};
+OV_DIMS.forEach(function (d) {
+  INFO_TEXT[d.key] = "<p>" + d.info + "</p>" +
+    "<p>点击扇区或图例下钻查看子类构成，并筛选下方列表；下钻后可切换子类维度或返回上一级。</p>";
+});
+CMP_DIMS.forEach(function (d) {
+  var dim = DIM_BY_KEY[d.key];
+  INFO_TEXT["cmp-" + d.key] =
+    (d.note ? "<p>" + d.note + "。</p>" : "") +
+    (dim.multi ? "<p>按所属学科分别计数，跨学科刊物在每个学科各计一次，占比以学科归属总次数为分母。</p>" : "") +
+    "<p>国内、国际各一张环形饼图，占比为该类刊物内部构成；点击扇区或图例下钻查看子类构成，并按所点类别（国内/国际）筛选下方列表。</p>";
+});
+function infoBtn(key, label) {
+  return '<button type="button" class="info-btn" data-info="' + key +
+    '" aria-expanded="false" aria-label="说明：' + ovEsc(label) + '">i</button>';
+}
+var infoPop = document.createElement("div");
+infoPop.className = "info-pop";
+infoPop.id = "infoPop";
+infoPop.setAttribute("role", "note");
+infoPop.hidden = true;
+document.body.appendChild(infoPop);
+var infoAnchor = null, infoPinned = false, infoHideTimer = null;
+function infoPlace() {
+  if (!infoAnchor || !document.contains(infoAnchor)) { infoClose(); return; }
+  var r = infoAnchor.getBoundingClientRect();
+  infoPop.style.visibility = "hidden";
+  infoPop.hidden = false;
+  var w = infoPop.offsetWidth, h = infoPop.offsetHeight;
+  var left = Math.max(12, Math.min(r.left + r.width / 2 - w / 2, window.innerWidth - w - 12));
+  var top = r.bottom + 8;
+  infoPop.style.maxHeight = "";
+  if (top + h > window.innerHeight - 12 && r.top - h - 8 >= 12) {
+    top = r.top - h - 8;
+  } else if (top + h > window.innerHeight - 12) {
+    /* 上下都放不下：仍在按钮下方展开并限高滚动，不遮住按钮本身 */
+    infoPop.style.maxHeight = Math.max(120, window.innerHeight - top - 12) + "px";
+  }
+  infoPop.style.left = left + "px";
+  infoPop.style.top = top + "px";
+  infoPop.style.visibility = "";
+}
+function infoShow(btn, pinned) {
+  clearTimeout(infoHideTimer);
+  if (infoAnchor && infoAnchor !== btn) infoAnchor.setAttribute("aria-expanded", "false");
+  infoAnchor = btn;
+  infoPinned = pinned;
+  infoPop.innerHTML = INFO_TEXT[btn.getAttribute("data-info")] || "";
+  btn.setAttribute("aria-expanded", "true");
+  btn.setAttribute("aria-describedby", "infoPop");
+  infoPlace();
+}
+function infoClose() {
+  clearTimeout(infoHideTimer);
+  if (infoAnchor) {
+    infoAnchor.setAttribute("aria-expanded", "false");
+    infoAnchor.removeAttribute("aria-describedby");
+  }
+  infoAnchor = null;
+  infoPinned = false;
+  infoPop.hidden = true;
+}
+function infoScheduleHide() {
+  if (infoPinned) return;
+  clearTimeout(infoHideTimer);
+  infoHideTimer = setTimeout(infoClose, 160);
+}
+document.addEventListener("click", function (e) {
+  var btn = e.target.closest ? e.target.closest(".info-btn") : null;
+  if (btn) {
+    if (infoAnchor === btn && infoPinned) infoClose();
+    else infoShow(btn, true);
+    return;
+  }
+  if (infoAnchor && !infoPop.contains(e.target)) infoClose();
+  /* 图表重渲染后锚点已不在文档中，关掉悬空的气泡 */
+  if (infoAnchor && !document.contains(infoAnchor)) infoClose();
+});
+document.addEventListener("mouseover", function (e) {
+  if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+  var btn = e.target.closest ? e.target.closest(".info-btn") : null;
+  if (btn) { if (!infoPinned || infoAnchor === btn) infoShow(btn, infoPinned); return; }
+  if (infoPop.contains(e.target)) { clearTimeout(infoHideTimer); return; }
+});
+document.addEventListener("mouseout", function (e) {
+  var btn = e.target.closest ? e.target.closest(".info-btn") : null;
+  if (btn && !btn.contains(e.relatedTarget)) infoScheduleHide();
+  else if (infoPop.contains(e.target) && !infoPop.contains(e.relatedTarget)) infoScheduleHide();
+});
+var infoSuppressFocusUntil = 0;
+document.addEventListener("focusin", function (e) {
+  var btn = e.target.closest ? e.target.closest(".info-btn") : null;
+  /* 仅键盘聚焦时展开；点按聚焦交给 click 处理，避免气泡在点按中途盖住按钮 */
+  if (btn && infoAnchor !== btn && Date.now() > infoSuppressFocusUntil &&
+      btn.matches(":focus-visible")) infoShow(btn, false);
+});
+document.addEventListener("focusout", function (e) {
+  var btn = e.target.closest ? e.target.closest(".info-btn") : null;
+  if (btn) infoScheduleHide();
+});
+document.addEventListener("keydown", function (e) {
+  if (e.key === "Escape" && infoAnchor) {
+    var btn = infoAnchor;
+    infoClose();
+    infoSuppressFocusUntil = Date.now() + 300;
+    btn.focus({ preventScroll: true });
+  }
+});
+window.addEventListener("scroll", function () { if (infoAnchor) infoPlace(); }, true);
+window.addEventListener("resize", function () { if (infoAnchor) infoPlace(); });
+
 ovRender();
 </script>
 </body>
