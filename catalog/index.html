@@ -276,6 +276,8 @@
     min-height:44px;padding:9px 26px;font-size:15px;font-weight:600;box-shadow:var(--shadow);
   }
   footer{padding:10px 0 34px;color:var(--ink3);font-size:13px;line-height:1.7}
+  .visit-line{display:block;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+  .visit-line b{color:var(--ink2);font-weight:600;font-variant-numeric:tabular-nums}
   @media (max-width:560px){
     h1{font-size:22px}
     .row{grid-template-columns:40px minmax(0,1fr) auto;padding:13px 13px;gap:4px 9px}
@@ -543,6 +545,7 @@
   <footer>
     数据范围：2026 期刊分类目录全部 1,741 条，与 PDF 92 档完全对应——中文期刊目录 6 档 154 条，国际期刊 26 个学科 86 档 1,587 条。
     出版商名称链接至其来源页面（25 条无可确认的官网主页，未设链接）。ISSN 填 NA 者为无系列 ISSN 的会议录，原因见各条备注。p-ISSN/eISSN 为 ISSN 核查属性（按规范名称映射 1,618 种）：p/e 区分 Crossref 核实 1295 种、OpenAlex 推定 43 种（ISSN-L 作 p-ISSN，行内标“推定”）、仅一号载体未区分 136 种、无系列 ISSN 61 种、未核实 82 种（其中 Crossref 404 82 种）、AER Papers and Proceedings 现刊号 p/e 未区分 1 种（2026-12-27 Crossref 慢速核实完成）。期刊类型按期刊官网/出版社页面说明逐刊核实：Hybrid（订阅模式、可选付费单篇 OA）1,110 种、订阅 261 种、会议录 115 种、OA（钻石/无APC）68 种、OA（金色）60 种、未核实 4 种。投稿参考仅录期刊页面明示值——平均首次决定时间 123 种、审稿周期 113 种、录用率 47 种、APC 303 种，页面未明示者不显示；各条“来源”链接至核实所据页面，类型徽标悬停可见核实来源与 ISSN 来源。
+    <span class="visit-line">页面访问累计（本机统计）：<b class="visit-n">—</b> 次</span>
   </footer>
 </div>
 </div>
@@ -603,6 +606,7 @@
       </section>
       <footer>
         基数：去重后 1,618 种唯一刊物；口径细节见各标题旁 ⓘ。
+        <span class="visit-line">页面访问累计（本机统计）：<b class="visit-n">—</b> 次</span>
       </footer>
     </div>
   </div>
@@ -1974,6 +1978,27 @@ window.addEventListener("scroll", function () { if (infoAnchor) infoPlace(); }, 
 window.addEventListener("resize", function () { if (infoAnchor) infoPlace(); });
 
 ovRender();
+
+/* 页面访问累计：静态页无后端，仅以本机 localStorage 累计本浏览器打开次数 */
+(function () {
+  var KEY = "journal-catalog-2026:visits";
+  var els = document.querySelectorAll(".visit-n");
+  var n = null;
+  try {
+    n = (parseInt(window.localStorage.getItem(KEY), 10) || 0) + 1;
+    window.localStorage.setItem(KEY, String(n));
+  } catch (e) {
+    n = null;
+  }
+  els.forEach(function (el) {
+    if (n === null) {
+      el.textContent = "—";
+      el.parentNode.title = "浏览器未允许本机存储，无法累计";
+    } else {
+      el.textContent = n.toLocaleString("zh-CN");
+    }
+  });
+})();
 </script>
 </body>
 </html>
